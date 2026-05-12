@@ -1,0 +1,78 @@
+"""
+    class MathUtils {
+        static void swap(int & a; int & b) {
+            int temp := a;
+            a := b;
+            b := temp;
+        }
+
+        static void modifyArray(int[5] & arr; int index; int value) {
+            arr[index] := value;
+        }
+
+        static int & findMax(int[5] & arr) {
+            int & max := arr[0];
+            for i := 1 to 4 do {
+                if (arr[i] > max) then {
+                    max := arr[i];
+                }
+            }
+            return max;
+        }
+    }
+
+    class StringBuilder {
+        string & content;
+
+        StringBuilder(string & content) {
+            this.content := content;
+        }
+
+        StringBuilder & append(string & text) {
+            this.content := this.content ^ text;
+            return this;
+        }
+
+        StringBuilder & appendLine(string & text) {
+            this.content := this.content ^ text ^ "\\n";
+            return this;
+        }
+
+        string & toString() {
+            return this.content;
+        }
+    }
+
+    class Example4 {
+        void main() {
+            ## Reference variables
+            int x := 10, y := 20;
+            int & xRef := x;
+            int & yRef := y;
+
+            io.writeIntLn(xRef);  ## 10
+            io.writeIntLn(yRef);  ## 20
+
+            ## Pass by reference
+            MathUtils.swap(x; y);
+            io.writeIntLn(x);  ## 20
+            io.writeIntLn(y);  ## 10
+
+            ## Array references
+            int[5] numbers := {1, 2, 3, 4, 5};
+            MathUtils.modifyArray(numbers; 2; 99);
+            io.writeIntLn(numbers[2]);  ## 99
+
+            ## Reference return
+            int & maxRef := MathUtils.findMax(numbers);
+            maxRef := 100;
+            io.writeIntLn(numbers[2]);  ## 100
+
+            ## Method chaining with references
+            string text := "Hello";
+            StringBuilder & builder := new StringBuilder(text);
+            builder.append(" ").append("World").appendLine("!");
+            io.writeStrLn(builder.toString());  ## "Hello World!\\n"
+        }
+    }
+    """
